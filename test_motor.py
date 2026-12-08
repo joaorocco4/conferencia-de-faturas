@@ -20,6 +20,25 @@ class Conferencia(unittest.TestCase):
         self.f['total'] = '580.00'
         self.assertEqual(self.resultado()['diferenca'], '30.00')
 
+    def test_precos_incorretos_que_se_compensam(self):
+        self.f['itens'][0]['unitario'] = '46.00'
+        self.f['itens'][1]['unitario'] = '22.50'
+        self.f['total'] = '550.00'
+
+        resultado = self.resultado()
+
+        self.assertEqual(resultado['diferenca'], '0.00')
+        self.assertTrue(resultado['revisar'])
+
+        divergencias = {
+            linha[0]: linha[-1] for linha in resultado['linhas']
+        }
+        self.assertEqual(divergencias, {
+            'SUP-10': 'Preço unitário',
+            'CAB-02': 'Preço unitário',
+        })    
+    
+
     def test_quantidade(self):
         self.f['itens'][0]['quantidade'] = 9
         self.assertIn('Quantidade', str(self.resultado()['linhas']))
