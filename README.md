@@ -11,7 +11,7 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-Se sua instalação usa python, execute `python app.py`. Abra http://127.0.0.1:8765 no navegador. O leitor local usa a biblioteca pypdf.
+Se sua instalação usa python, execute `python app.py`. Abra no navegador. O leitor local usa a biblioteca pypdf.
 
 ## Demonstração local
 
@@ -32,10 +32,6 @@ Escolha fatura_exemplo.pdf e clique em **Ler PDF localmente**. Revise os campos 
 ## Escopo e limites
 
 Uso local individual, um pedido por fatura, quantidades inteiras e preços em reais com até duas casas decimais. Pressupõe valores sem frete, impostos e descontos adicionais. Códigos repetidos precisam de revisão. A extração pode errar mesmo quando a soma confere. Não há histórico persistente das conferências, controle de recebimento ou autorização de pagamento.
-
-## Experimento para o portfólio
-
-Prepare PDFs fictícios com layouts diferentes e rotule os campos esperados antes de processá-los. Registre os acertos por campo e se a divergência final foi detectada. Avalie separadamente a leitura local do PDF e as regras de conferência. Inclua exemplos de erros e o tamanho da amostra no README.
 
 ## Sugestões locais para itens sem código
 
