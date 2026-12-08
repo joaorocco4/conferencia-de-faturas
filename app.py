@@ -3,6 +3,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from leitor_local import extrair
 from motor import conferir
+from sugestao import preparar_revisao
 
 PASTA = Path(__file__).resolve().parent
 PEDIDOS = json.loads((PASTA / 'pedidos.json').read_text(encoding='utf-8-sig'))
@@ -33,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Envie um arquivo de até 5 MB.')
             dados = self.rfile.read(tamanho)
             if self.path == '/extrair' and self.headers.get_content_type() == 'application/pdf':
-                self.enviar(200, extrair(dados))
+                self.enviar(200, preparar_revisao(extrair(dados), PEDIDOS))
             elif self.path == '/conferir' and self.headers.get_content_type() == 'application/json':
                 self.enviar(200, conferir(json.loads(dados), PEDIDOS))
             else:

@@ -39,11 +39,13 @@ def extrair(pdf):
         m = ITEM.fullmatch(linha)
         if not m:
             raise ValueError('Item ilegível. Confira o layout do PDF.')
-        sku, _, quantidade, unitario, subtotal = m.groups()
+        sku, descricao, quantidade, unitario, subtotal = m.groups()
+        if sku in {'-', '—'}:
+            sku = ''
         preco = unitario.replace(',', '.')
         if Decimal(preco)*int(quantidade) != Decimal(subtotal.replace(',', '.')):
             raise ValueError(f'Subtotal inconsistente no PDF para {sku}.')
-        itens.append(dict(sku=sku, quantidade=int(quantidade), unitario=preco))
+        itens.append(dict(sku=sku, descricao=descricao, quantidade=int(quantidade), unitario=preco))
     if not itens:
         raise ValueError('Fatura sem itens.')
     return dict(pedido=campo('Pedido de compra:'), fornecedor=campo('Fornecedor:'),

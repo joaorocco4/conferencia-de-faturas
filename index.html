@@ -13,7 +13,38 @@ const moeda=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'
 let pedidos=[];
 function limpar(){el('resultado').hidden=true;el('msg').textContent='';}
 function tabela(local,headers,rows){const t=document.createElement('table');for(const [i,row] of [headers,...rows].entries()){const tr=t.insertRow();for(const value of row){const c=document.createElement(i?'td':'th');c.textContent=value;tr.append(c)}}local.append(t)}
-function linha(item={}){const tr=el('itens').insertRow();for(const k of ['sku','quantidade','unitario']){const input=document.createElement('input');input.setAttribute('aria-label',k);input.value=item[k]??'';tr.insertCell().append(input)}const b=document.createElement('button');b.className='alt';b.textContent='Remover';b.onclick=()=>{tr.remove();limpar()};tr.insertCell().append(b)}
+function linha(item={}){const tr=el('itens').insertRow();for(const k of ['sku','quantidade','unitario']){const input=document.createElement('input');input.setAttribute('aria-label',k);input.value=item[k]??'';tr.insertCell().append(input)}
+const campoSku=tr.querySelector('input');
+if(item.descricao){
+    const detalhe=document.createElement('small');
+    detalhe.textContent=item.descricao;
+    tr.cells[0].append(detalhe);
+}
+if(!item.sku && item.descricao){
+    const sugestao=item.sugestao;
+    if(sugestao){
+        const aceitar=document.createElement('button');
+        aceitar.type='button';
+        aceitar.className='alt';
+        aceitar.textContent='Usar '+sugestao.sku+' · '+sugestao.descricao;
+        const pedidoOriginal=el('pedido').value;
+        aceitar.onclick=()=>{
+            limpar();
+            if(el('pedido').value!==pedidoOriginal){
+                el('msg').textContent='O pedido mudou. Confira o código manualmente.';
+                return;
+            }
+            campoSku.value=sugestao.sku;
+            aceitar.remove();
+        };
+        tr.cells[0].append(aceitar);
+    }else{
+        const aviso=document.createElement('small');
+        aviso.textContent=' · Sem sugestão segura. Informe o código.';
+        tr.cells[0].append(aviso);
+    }
+}
+const b=document.createElement('button');b.className='alt';b.textContent='Remover';b.onclick=()=>{tr.remove();limpar()};tr.insertCell().append(b)}
 function preencher(f){limpar();for(const k of ['pedido','fornecedor','total'])el(k).value=f[k]??'';el('itens').replaceChildren();f.itens.forEach(linha)}
 function mostrarPedido(){const p=pedidos[el('ordem').selectedIndex];el('resumo').replaceChildren();tabela(el('resumo'),['Código','Produto','Quantidade','Preço unitário'],p.itens.map(i=>[i.sku,i.descricao,i.quantidade,moeda(i.unitario)]));}
 async function requisitar(url,opts){const r=await fetch(url,opts);const v=await r.json();if(!r.ok)throw Error(v.erro||'Erro ao processar solicitação.');return v}

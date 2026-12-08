@@ -36,3 +36,12 @@ Uso local individual, um pedido por fatura, quantidades inteiras e preços em re
 ## Experimento para o portfólio
 
 Prepare PDFs fictícios com layouts diferentes e rotule os campos esperados antes de processá-los. Registre os acertos por campo e se a divergência final foi detectada. Avalie separadamente a leitura local do PDF e as regras de conferência. Inclua exemplos de erros e o tamanho da amostra no README.
+
+## Sugestões locais para itens sem código
+
+No layout de uma página, escreva um traço (-) na coluna SKU quando o código estiver ausente.
+Carregue fatura_sem_sku.pdf e clique em Ler PDF localmente. Confirme a sugestão para cada linha antes da conferência.
+O sistema compara apenas os produtos do pedido mencionado. Usa TF-IDF e similaridade de cosseno, calculados localmente em Python.
+Termos do produto ausentes, baixa similaridade ou empate levam à revisão manual. A confiança depende do vocabulário do catálogo.
+Um acessório descrito como “adaptador para cabo HDMI” ainda pode parecer um cabo. Confira a descrição antes de aceitar.
+Os dez exemplos rotulados em test_sugestao.py são casos de demonstração com dois produtos.
