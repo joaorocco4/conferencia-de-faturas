@@ -1,0 +1,20 @@
+[
+  {
+    "pedido": "PC-1042",
+    "fornecedor": "Oficina Sul",
+    "itens": [
+      {
+        "sku": "SUP-10",
+        "descricao": "Suporte de monitor",
+        "quantidade": 10,
+        "unitario": "45.00"
+      },
+      {
+        "sku": "CAB-02",
+        "descricao": "Cabo HDMI",
+        "quantidade": 4,
+        "unitario": "25.00"
+      }
+    ]
+  }
+]
