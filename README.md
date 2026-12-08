@@ -11,7 +11,7 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-Se sua instalação usa python, execute `python app.py`. Abra no navegador. O leitor local usa a biblioteca pypdf.
+Se sua instalação usa python, execute `python app.py`. Abra http://127.0.0.1:8765 no navegador. O leitor local usa a biblioteca pypdf.
 
 ## Demonstração local
 
@@ -27,7 +27,7 @@ Escolha fatura_exemplo.pdf e clique em **Ler PDF localmente**. Revise os campos 
 - pedidos.json contém os pedidos. Para experimentar outro, acrescente um registro com referência única, fornecedor e itens, e reinicie.
 - motor.py compara fornecedor, SKU, quantidade e preço unitário. Aponta itens ausentes e extras e verifica se o total declarado coincide com a soma dos itens.
 - index.html permite revisar os campos antes da comparação.
-- test_motor.py cobre oito cenários. Rode `py -m unittest -v`.
+- test_motor.py o projeto inclui 14 testes automatizados para leitura de PDFs, conferência de valores e sugestão de produtos por descrição. Execute py -m unittest -v..
 
 ## Escopo e limites
 
